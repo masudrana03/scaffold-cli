@@ -1,0 +1,33 @@
+[package]
+name = "scaffold"
+version = "0.1.0"
+edition = "2021"
+description = "Fast project scaffolding CLI — Laravel, React, Next.js, Vue, Node, Shopify & more"
+authors = ["Masud Rana <hello@masud.pro>"]
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/masudrana03/scaffold-cli"
+keywords = ["cli", "scaffold", "boilerplate", "project-generator"]
+categories = ["command-line-utilities", "development-tools"]
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+colored = "3"
+indicatif = "0.17"
+dialoguer = "0.12"
+dirs = "6.0.0"
+
+[package.metadata.deb]
+maintainer = "Masud Rana <hello@masud.pro>"
+copyright = "2026, Masud Rana"
+license-file = ["LICENSE", "0"]
+extended-description = """\
+Scaffold is a fast CLI tool to bootstrap new projects from templates. \
+Supports Laravel, React, Next.js, Vue, Node.js, Shopify apps, and custom templates. \
+Generate production-ready boilerplate in seconds."""
+depends = "git"
+section = "devel"
+priority = "optional"
+assets = [
+    ["target/release/scaffold", "usr/bin/", "755"],
+]
